@@ -1,6 +1,6 @@
 # DSH 自定义壁纸插件（DSH Custom Wallpaper）
 
-[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/Ansellwan/DSH-Custom-Wallpaper)
+[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/ansellwan/dsh-custom-wallpaper)
 [![npm version](https://img.shields.io/npm/v/dsh-ui-wallpaper)](https://www.npmjs.com/package/dsh-ui-wallpaper)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-ui-wallpaper)](https://www.npmjs.com/package/dsh-ui-wallpaper)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
