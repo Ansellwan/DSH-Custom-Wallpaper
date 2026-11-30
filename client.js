@@ -9,7 +9,7 @@
 window.__ModuleLoader__.load({
   id: 'dsh-ui-wallpaper',
   factory(require) {
-    const VERSION = '1.0.5'
+    const VERSION = '1.0.7'
     const React = require('react')
     const h = React.createElement
     const { useEffect, useRef, useState, useSyncExternalStore, useMemo } = React
@@ -281,6 +281,20 @@ html[data-dsh-wallpaper="active"] [class*="_frame"] [class*="_root"] {
 }
 html[data-dsh-wallpaper="active"] [class*="_sidebarCol"] {
   background: color-mix(in srgb, var(--dsw-specific-sidebar-fill, var(--dsw-alias-bg-base)) var(--wlp-surface, ${DEFAULT_SURFACE}%), transparent) !important;
+}
+/* DSH 会话列表底部有常驻的 72px 渐隐遮罩（span.…_fade，
+   background: linear-gradient(to bottom, transparent, var(--dsw-specific-sidebar-fill))）。
+   原版主题里渐变终点就是侧栏底色，所以完全隐形；侧栏被本插件透明化后，
+   它成了侧栏里唯一还在往深色底色画渐变的元素，会在壁纸上显形成
+   footer 上方的一条黑带 —— 壁纸模式下让它彻底透明。 */
+html[data-dsh-wallpaper="active"] [class*="_sidebarCol"] span[class*="_fade"] {
+  background: transparent !important;
+}
+/* 顶部搜索框（.…_search）自带不透明深色药丸底
+   （暗色主题 --dsw-static-neutral-bluish-900），同理会在壁纸上显形；
+   透明化后保留 1px 描边维持输入框形态。 */
+html[data-dsh-wallpaper="active"] [class*="_sidebarCol"] [class*="_search"] {
+  background: transparent !important;
 }
 .wlp-page {
   display: flex;
