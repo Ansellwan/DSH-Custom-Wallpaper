@@ -9,7 +9,7 @@
 window.__ModuleLoader__.load({
   id: 'dsh-ui-wallpaper',
   factory(require) {
-    const VERSION = '1.0.7'
+    const VERSION = '1.0.8'
     const React = require('react')
     const h = React.createElement
     const { useEffect, useRef, useState, useSyncExternalStore, useMemo } = React
@@ -294,6 +294,17 @@ html[data-dsh-wallpaper="active"] [class*="_sidebarCol"] span[class*="_fade"] {
    （暗色主题 --dsw-static-neutral-bluish-900），同理会在壁纸上显形；
    透明化后保留 1px 描边维持输入框形态。 */
 html[data-dsh-wallpaper="active"] [class*="_sidebarCol"] [class*="_search"] {
+  background: transparent !important;
+}
+/* 0.2.2-rc.x 起，列表渐隐移入 sidebar 包并改名 scrollFade（hHd-Xa_scrollFade，
+   24px，渐变到 var(--dsw-specific-sidebar-fill)）——类名不含 "_fade" 子串
+   （大写 F 且隔了 scroll），旧选择器匹配不到，黑带会原样显形。
+   用带 i 标志的宽匹配 + scrollArea 滚动提示伪元素一并兜住。 */
+html[data-dsh-wallpaper="active"] [class*="_sidebarCol"] span[class*="fade" i] {
+  background: transparent !important;
+}
+html[data-dsh-wallpaper="active"] [class*="_sidebarCol"] [class*="_scrollArea"]::before,
+html[data-dsh-wallpaper="active"] [class*="_sidebarCol"] [class*="_scrollArea"]::after {
   background: transparent !important;
 }
 .wlp-page {
