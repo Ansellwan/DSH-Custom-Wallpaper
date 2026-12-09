@@ -9,7 +9,7 @@
 window.__ModuleLoader__.load({
   id: 'dsh-ui-wallpaper',
   factory(require) {
-    const VERSION = '1.0.8'
+    const VERSION = '1.0.9'
     const React = require('react')
     const h = React.createElement
     const { useEffect, useRef, useState, useSyncExternalStore, useMemo } = React
@@ -305,6 +305,12 @@ html[data-dsh-wallpaper="active"] [class*="_sidebarCol"] span[class*="fade" i] {
 }
 html[data-dsh-wallpaper="active"] [class*="_sidebarCol"] [class*="_scrollArea"]::before,
 html[data-dsh-wallpaper="active"] [class*="_sidebarCol"] [class*="_scrollArea"]::after {
+  background: transparent !important;
+}
+/* composerSeat 为滚动消息托底画 transparent→bg-base 的 36px 渐变（sticky bottom，
+   原版主题里与背景同色隐形），壁纸透明化后显形为输入框四周黑边与状态栏黑条 ——
+   透明化之；输入卡片自身不透明保打字区可读，整体对比度下限由薄纱 scrim 托底。 */
+html[data-dsh-wallpaper="active"] [class*="_composerSeat"] {
   background: transparent !important;
 }
 .wlp-page {
